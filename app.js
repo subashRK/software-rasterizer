@@ -1,4 +1,4 @@
-import { vertices as norm_vertices, triangles } from "./models/cylinder.js"
+import { vertices as norm_vertices, triangles } from "./models/sphere.js"
 import {
 	convertToArr,
 	convertToMatrix,
@@ -18,7 +18,7 @@ import {
 const SURF_COLOR = [255, 255, 255, 255]
 // const LIGHT_VEC = [0, Math.sqrt(2) / 2, Math.sqrt(2) / 2]
 // const LIGHT_VEC = [-Math.SQRT1_2, -Math.SQRT1_2, Math.SQRT1_2]
-const LIGHT_VEC = [1, 0, 1]
+const LIGHT_VEC = [1 / Math.SQRT2, 1 / Math.SQRT2, 0]
 
 const canvasEl = document.querySelector("#render-screen")
 const ctx = canvasEl.getContext("2d")
@@ -93,8 +93,8 @@ triangles.forEach((triangle, ind) => {
 	const avgZ = (v1[2] + v2[2] + v3[2]) / 3
 	const area = getArea(v1, v2, v3)
 
-	for (let i = Math.round(minX); i < Math.floor(maxX) - 1; i++) {
-		for (let j = Math.round(minY); j < Math.floor(maxY) - 1; j++) {
+	for (let i = Math.round(minX); i < Math.floor(maxX); i++) {
+		for (let j = Math.round(minY); j < Math.floor(maxY); j++) {
 			if (i >= width || j >= height || i < 0 || j < 0) continue
 			if (avgZ > zBuffer[j][i]) continue
 
@@ -110,10 +110,10 @@ triangles.forEach((triangle, ind) => {
 			zBuffer[j][i] = avgZ
 			const dotPdtVal = dotPdt(normals[ind], LIGHT_VEC)
 			const intensity = dotPdtVal < 0 ? Math.abs(dotPdtVal) : 0
-			frameBuffer[j][i][0] = SURF_COLOR[0]
-			frameBuffer[j][i][1] = SURF_COLOR[1]
-			frameBuffer[j][i][2] = SURF_COLOR[2]
-			frameBuffer[j][i][3] = SURF_COLOR[3] * intensity
+			frameBuffer[j][i][0] = SURF_COLOR[0] * intensity
+			frameBuffer[j][i][1] = SURF_COLOR[1] * intensity
+			frameBuffer[j][i][2] = SURF_COLOR[2] * intensity
+			frameBuffer[j][i][3] = SURF_COLOR[3]
 		}
 	}
 })
