@@ -1,4 +1,4 @@
-import { vertices as norm_vertices, triangles } from "./models/sphere.js"
+import { vertices as norm_vertices, triangles } from "./models/cylinder.js"
 import {
 	convertToArr,
 	convertToMatrix,
